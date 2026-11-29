@@ -4,7 +4,7 @@ date: 2026-11-22
 event_start: "2026-12-05T10:30:00"
 event_end: "2026-12-05T12:30:00"
 location: "Staircase House, 30/31 Market Place, Stockport SK1 1ES"
-cost: "£16.96; few tickets left at last check"
+cost: "£16.96; listed in stock at last check; no refunds"
 website: "https://www.eventbrite.co.uk/e/create-at-staircase-simple-kintsugi-tickets-1976905535674"
 description: "Tutor Caroline Coates leads a simple kintsugi workshop at Staircase House, with a small bowl and all materials provided."
 organizer_name: "Stockport Museums"
@@ -20,7 +20,9 @@ The workshop is intended to be relaxed and practical. A detailed step-by-step pr
 
 ## Tickets and safety
 
-Tickets are **£16.96**, and Eventbrite showed **few tickets left** at the latest check. The workshop is for ages **16 and over**. Refund requests are accepted up to seven days before the event.
+Tickets are **£16.96**, and Eventbrite currently lists the offer as in stock. The workshop is for ages **16 and over**, and the current listing states **no refunds**.
+
+Late arrivals may still join, but the organiser warns that they may not have enough time to finish and that the workshop cannot continue beyond the advertised 12:30 finish.
 
 The organiser warns that the glue may contain nuts and says the workshop is unsuitable for people with nut allergies. Contact Stockport Museums before booking if you need further ingredient or safety information.
 
