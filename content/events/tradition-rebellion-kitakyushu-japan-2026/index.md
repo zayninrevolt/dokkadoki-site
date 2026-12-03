@@ -21,7 +21,19 @@ The displays also introduce the kimono renters, fashion designers, hairdressers 
 
 ## Tickets and practical information
 
-Admission is free and booking guarantees entry at busy times. Arrival slots apply, with an expected gallery visit of approximately 40 minutes. Japan House closes at 20:00 Monday to Saturday and 18:00 on Sundays. The venue is less than 100 metres from High Street Kensington Station and publishes step-free street access, lifts, an accessible toilet, assistance dogs and stools available on request. Exhibition bags other than small shoulder bags must be stored in the cloakroom, and sharp objects are not permitted.
+Admission is free and booking guarantees entry at busy times. Arrival slots apply, with an expected gallery visit of approximately 40 minutes. Standard opening is 10:00 to 20:00 Monday to Saturday and 12:00 to 18:00 on Sundays and bank holidays.
+
+Japan House publishes these special Christmas and New Year hours:
+
+- **24 December:** 10:00 to 17:00
+- **25 and 26 December:** closed
+- **27 and 28 December:** 12:00 to 18:00
+- **31 December:** 10:00 to 17:00
+- **1 January:** closed
+
+The venue has step-free street access, a lift between all three floors, an accessible toilet, assistance dogs and stools available on request. **High Street Kensington station is not step-free from street to platform**, despite being less than 100 metres away. Buses provide the most direct step-free route. Knightsbridge is the nearest Underground station with step-free street-to-platform access, using the Hooper's Court entrance and then a bus along Kensington Road. Accessible parking spaces are available on Derry Street, subject to the council's Blue Badge rules.
+
+Exhibition bags other than small shoulder bags must be stored in the cloakroom, and sharp objects are not permitted.
 
 ## AKIRA restaurant offer
 
