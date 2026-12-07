@@ -25,7 +25,7 @@ const { createEbayClient } = require('./ebay');
 const { verifyUnsubscribeToken } = require('./newsletter-renderer');
 const { ensureNewsletterTables } = require('./newsletter-service');
 const { loadEnvFile } = require('./env-loader');
-const { approveMonthlyResult, approvedMonthlyResult, ensureMangaRankingTables, pendingMonthlyResult, startMangaRankingReview } = require('./manga-ranking');
+const { approvedMonthlyHistory, approveMonthlyResult, approvedMonthlyResult, ensureMangaRankingTables, pendingMonthlyResult, startMangaRankingReview } = require('./manga-ranking');
 
 loadEnvFile(pathModule.join(__dirname, '.env'));
 
@@ -422,6 +422,13 @@ async function handleRequest(req, res) {
 
   if (req.method === 'GET' && path === '/api/requests') {
     try {
+      if (url.searchParams.has('history')) {
+        if (url.searchParams.getAll('history').length !== 1 || url.searchParams.get('history') !== '6') {
+          return send(res, 400, { ok: false, error: 'Choose the previous six months.' });
+        }
+        const months = await approvedMonthlyHistory({ pool });
+        return send(res, 200, { ok: true, months });
+      }
       const month = monthKey(-1);
       const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '3', 10) || 3, 1), 10);
       const rows = (await approvedMonthlyResult({ pool, month })).slice(0, limit);

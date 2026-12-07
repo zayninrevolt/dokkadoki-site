@@ -20,12 +20,14 @@
     <p class="request-thanks" id="request-thanks" role="status" hidden></p>
   </form>
 
-  <div class="wanted" id="last-month" hidden>
-    <p class="eyebrow" style="margin-top:56px">🏆 Last month's winners</p>
-    <h2 class="section-title" style="font-size:clamp(1.4rem,4vw,1.9rem)">Top 3 on our buying list</h2>
-    <p class="lead" style="font-size:.95rem">Voting runs for a calendar month, then the favourites go on the buying list and the count starts fresh.</p>
-    <ol class="wanted-list" id="winners-list"></ol>
-  </div>
+  <section class="wanted request-history" aria-labelledby="request-history-heading">
+    <p class="eyebrow">🏆 Previous monthly leaders</p>
+    <h2 class="section-title" id="request-history-heading" style="font-size:clamp(1.4rem,4vw,1.9rem)">The last six months</h2>
+    <p class="lead" style="font-size:.95rem">Open a month to see its approved leaders and request counts. Voting starts fresh each calendar month, with the favourites going on our buying list.</p>
+    <p class="note" id="request-history-status" role="status">Loading monthly results…</p>
+    <div id="request-history"></div>
+    <noscript><p class="note">Enable JavaScript to view the monthly results.</p></noscript>
+  </section>
 </section>
 {{ end }}
 
@@ -53,10 +55,7 @@
       errBox.hidden = true;
     });
 
-    function fillList(listId, wrapId, items){
-      if(!items || !items.length) return;
-      var ol = document.getElementById(listId);
-      ol.textContent = '';
+    function fillList(ol, items){
       items.forEach(function(item){
         var li = document.createElement('li');
         var name = document.createElement('span');
@@ -69,11 +68,38 @@
         li.appendChild(count);
         ol.appendChild(li);
       });
-      document.getElementById(wrapId).hidden = false;
     }
-    window.DokkadokiFetch(API + '/api/requests?limit=3').then(function(r){ return r.json(); }).then(function(d){
-      if(d.ok) fillList('winners-list', 'last-month', d.requests);
-    }).catch(function(){ /* list is a bonus - stays hidden if unreachable */ });
+    var history = document.getElementById('request-history');
+    var historyStatus = document.getElementById('request-history-status');
+    window.DokkadokiFetch(API + '/api/requests?history=6').then(function(r){
+      if(!r.ok) throw new Error('History unavailable');
+      return r.json();
+    }).then(function(d){
+      if(!d.ok || !Array.isArray(d.months) || d.months.length !== 6) throw new Error('History unavailable');
+      var fragment = document.createDocumentFragment();
+      d.months.forEach(function(month){
+        if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month.month) || !Array.isArray(month.requests)) throw new Error('Invalid month');
+        var details = document.createElement('details');
+        details.className = 'request-month';
+        var summary = document.createElement('summary');
+        summary.textContent = new Intl.DateTimeFormat('en-GB', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(month.month + '-01T00:00:00Z'));
+        details.appendChild(summary);
+        if(month.published === true && month.requests.length){
+          var ol = document.createElement('ol');
+          ol.className = 'wanted-list';
+          fillList(ol, month.requests);
+          details.appendChild(ol);
+        } else {
+          var note = document.createElement('p');
+          note.className = 'note';
+          note.textContent = month.published === true ? 'No requests were recorded for this month.' : 'No published results for this month.';
+          details.appendChild(note);
+        }
+        fragment.appendChild(details);
+      });
+      history.appendChild(fragment);
+      historyStatus.hidden = true;
+    }).catch(function(){ historyStatus.textContent = 'Monthly results are unavailable right now. Please try again later.'; });
 
     form.addEventListener('submit', function(e){
       e.preventDefault();

@@ -16,6 +16,9 @@ async function createReviewFixture() {
   const pool = {
     async query(sql, values) {
       state.queries++;
+      if (sql.includes("WHERE status = 'approved' AND month >= ?")) {
+        return [state.status === 'approved' ? [{ month: monthKey(new Date(), -1), rankings_json: JSON.stringify(rankings) }] : []];
+      }
       if (sql.startsWith('SELECT month, rankings_json FROM manga_monthly_results')) {
         return [state.status === 'pending' && values[0] === tokenHash(token)
           ? [{ month: monthKey(new Date(), -1), rankings_json: JSON.stringify(rankings) }] : []];
