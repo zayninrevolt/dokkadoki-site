@@ -21,7 +21,7 @@ The official project schedule lists planned event hours of **19:00 to 23:00**, s
 
 ## Tickets and age limit
 
-General sales opened through Live Nation and Ticketmaster. A current price, mandatory fees and remaining availability are not stated, so check the final checkout total through the [official ticket link](https://www.livenation.co.uk/matsuri-tickets-adp1709858).
+The published ticket release began with O2 presale at **10:00 UK time on 4 November 2026**, followed by Live Nation presale at **10:00 on 5 November** and general sale at **10:00 on 6 November**. General sales opened through Live Nation and Ticketmaster. A current price, mandatory fees and remaining availability are not stated, so check the final checkout total through the [official ticket link](https://www.livenation.co.uk/matsuri-tickets-adp1709858).
 
 The show is **14+**. Attendees aged 14 to 16 must be accompanied by an adult, and physical photo ID is required.
 
