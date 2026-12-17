@@ -23,6 +23,8 @@ The displays also introduce the kimono renters, fashion designers, hairdressers 
 
 Admission is free and booking guarantees entry at busy times. Arrival slots apply, with an expected gallery visit of approximately 40 minutes. Standard opening is 10:00 to 20:00 Monday to Saturday and 12:00 to 18:00 on Sundays and bank holidays.
 
+Free timed booking is currently available for dates from **16 to 31 December 2026** and **15 to 28 February 2027**. The exhibition remains listed through **18 April 2027**.
+
 Japan House publishes these special Christmas and New Year hours:
 
 - **24 December:** 10:00 to 17:00
@@ -39,7 +41,7 @@ Exhibition bags other than small shoulder bags must be stored in the cloakroom, 
 
 Visitors who book the exhibition are entitled to **20% off their bill at AKIRA restaurant** for lunch or dinner from Tuesday to Friday. The offer is valid once per booking until **31 January 2027**, with details provided in the exhibition booking confirmation.
 
-See the [official exhibition page](https://www.japanhouselondon.uk/whats-on/traditionrebellion-coming-of-age-style-in-kitakyushu-japan/), [Japan House visitor information](https://www.japanhouselondon.uk/visit) and [accessibility information](https://www.japanhouselondon.uk/visit/accessibility-at-japan-house-london/) before visiting.
+See the [official exhibition page](https://www.japanhouselondon.uk/whats-on/traditionrebellion-coming-of-age-style-in-kitakyushu-japan/), [December booking window](https://www.eventbrite.co.uk/e/traditionrebellion-coming-of-age-style-in-kitakyushu-japan-16-31-dec-tickets-2001536492529), [February booking window](https://www.eventbrite.co.uk/e/traditionrebellion-coming-of-age-style-in-kitakyushu-japan-15-28-feb-tickets-2001545186533), [Japan House visitor information](https://www.japanhouselondon.uk/visit) and [accessibility information](https://www.japanhouselondon.uk/visit/accessibility-at-japan-house-london/) before visiting.
 
 ## Cover image
 
