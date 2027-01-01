@@ -91,6 +91,34 @@ test('sends an approved edition once per opted-in recipient with a private unsub
   assert.deepEqual(seenManga, ['manga-new']);
 });
 
+test('a January send carries the New Year sign-off in the delivered html', async () => {
+  const sent = [];
+  const content = { siteUrl: 'https://example.com/', logoUrl: 'https://example.com/logo.png', blogPosts: [], ebayItems: [], events: [], manga: [] };
+  const pool = { query: async (sql, values = []) => {
+    if (/FROM newsletter_editions/i.test(sql)) return [[{ edition_id: '2027-01', status: 'approved', subject: 'January at Dokkadoki', content_json: JSON.stringify(content) }]];
+    if (/FROM launch_list/i.test(sql)) return [[{ email: 'reader@example.net' }]];
+    if (/SELECT status FROM newsletter_send_log/i.test(sql)) return [[]];
+    if (/INSERT IGNORE INTO newsletter_send_log/i.test(sql)) return [{ affectedRows: 1 }];
+    return [{ affectedRows: 1 }];
+  } };
+
+  await sendApprovedEdition({
+    pool,
+    editionId: '2027-01',
+    resendApiKey: 'resend-secret',
+    tokenSecret: 'a'.repeat(32),
+    publicApiUrl: 'https://api.example.com',
+    from: 'Dokkadoki <newsletter@dokkadoki.co.uk>',
+    fetchImpl: async (url, options) => {
+      sent.push({ options, body: JSON.parse(options.body) });
+      return { ok: true, json: async () => ({ id: 'email-2' }) };
+    },
+  });
+
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].body.html, /Happy New Year/);
+});
+
 test('test send requires exactly one real subscriber and leaves edition state unchanged', async () => {
   const sent = [];
   const content = { siteUrl: 'https://example.com/', logoUrl: 'https://example.com/logo.png', blogPosts: [], ebayItems: [], events: [], manga: [] };

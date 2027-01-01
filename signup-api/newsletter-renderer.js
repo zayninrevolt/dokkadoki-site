@@ -61,6 +61,7 @@ function sectionHeading(eyebrow, title, colour = '#42556b') {
 function generateNewsletterHtml({
   siteUrl,
   logoUrl,
+  editionId,
   blogPosts = [],
   ebayItems = [],
   events = [],
@@ -71,6 +72,11 @@ function generateNewsletterHtml({
   const safeLogo = safeUrl(logoUrl, new URL('logo.png', safeSite).href);
   const safeUnsubscribe = safeUrl(unsubscribeUrl);
   const membershipsUrl = new URL('memberships/', safeSite).href;
+  // January editions close with a seasonal thank-you above the footer. The
+  // message is fixed copy keyed to the edition month, never user input.
+  const seasonalRow = /^\d{4}-01$/.test(String(editionId || ''))
+    ? `<tr><td class="section-pad" align="center" style="padding:26px 32px;background:#eaf6fc;border-top:1px solid #bfe3f2;"><p style="margin:0 0 4px;color:#42556b;font-size:20px;font-weight:700;">Happy New Year from all of us at Dokkadoki</p><p style="margin:0;color:#6b7f95;font-size:14px;line-height:1.55;">Thank you for reading along this year. Here is to more manga, coffee and good company in ${escapeHtml(String(editionId).slice(0, 4))}.</p></td></tr>\n`
+    : '';
 
   const blogs = blogPosts.slice(0, 4);
   const blogGrid = blogs.length ? gridRows(blogs, 2, 'blog-card', (post) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="height:100%;background:#f6fafd;border:1px solid #bfe3f2;border-radius:14px;"><tr><td style="padding:18px;"><p style="margin:0 0 8px;color:#1f6f99;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Story</p><h3 style="margin:0 0 8px;font-size:17px;line-height:1.3;">${linkedTitle(post)}</h3>${post.summary ? `<p style="margin:0;color:#6b7f95;font-size:14px;line-height:1.55;">${escapeHtml(post.summary)}</p>` : ''}</td></tr></table>`) : '';
@@ -110,7 +116,7 @@ ${blogRow}<tr><td class="section-pad" style="padding:26px;background:#eaf6fc;">$
 <tr><td class="section-pad" style="padding:30px 26px;">${`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${sectionHeading('Save the date', 'Upcoming Events', '#42556b')}<tr><td>${eventsGrid}</td></tr></table>`}</td></tr>
 <tr><td class="section-pad" style="padding:28px 32px;background:#fff2f6;border-top:1px solid #bfe3f2;border-bottom:1px solid #bfe3f2;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="54" valign="top" style="width:54px;font-size:34px;line-height:1;">📚</td><td><p style="margin:0 0 3px;color:#1f6f99;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">The shelves</p><h2 style="margin:0 0 10px;color:#42556b;font-size:23px;">Recently Added Manga</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${mangaBody}</table></td></tr></table></td></tr>
 <tr><td class="section-pad" style="padding:30px 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#42556b;border-radius:18px;"><tr><td align="center" style="padding:30px 22px;color:#ffffff;"><p style="margin:0 0 5px;color:#bfe3f2;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Coming soon</p><h2 style="margin:0 0 9px;color:#ffffff;font-size:25px;">Memberships are coming soon</h2><p style="margin:0 auto 18px;max-width:480px;color:#eaf6fc;">Reading passes are nearly ready. Take a peek at what will be available when the café opens.</p><a href="${escapeHtml(membershipsUrl)}" style="display:inline-block;padding:12px 21px;background:#ffffff;color:#42556b;text-decoration:none;border-radius:999px;font-weight:700;">View membership details</a></td></tr></table></td></tr>
-<tr><td align="center" style="padding:20px 24px 28px;background:#f6fafd;color:#6b7f95;font-size:12px;"><p style="margin:0 0 7px;">You are receiving this because you opted in to Dokkadoki updates.</p>${safeUnsubscribe ? `<a href="${escapeHtml(safeUnsubscribe)}" style="color:#1f6f99;text-decoration:underline;">Unsubscribe</a>` : 'You can unsubscribe from any future edition.'}</td></tr>
+${seasonalRow}<tr><td align="center" style="padding:20px 24px 28px;background:#f6fafd;color:#6b7f95;font-size:12px;"><p style="margin:0 0 7px;">You are receiving this because you opted in to Dokkadoki updates.</p>${safeUnsubscribe ? `<a href="${escapeHtml(safeUnsubscribe)}" style="color:#1f6f99;text-decoration:underline;">Unsubscribe</a>` : 'You can unsubscribe from any future edition.'}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 

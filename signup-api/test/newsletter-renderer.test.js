@@ -78,3 +78,35 @@ test('omits the blog section entirely when no posts were published last month', 
   assert.doesNotMatch(html, /No new blog posts this month/);
   assert.match(html, /Latest on eBay/);
 });
+
+test('adds the New Year sign-off to January editions, above the unsubscribe footer', () => {
+  const html = generateNewsletterHtml({
+    editionId: '2027-01',
+    siteUrl: 'https://dokkadoki.co.uk/',
+    blogPosts: [],
+    ebayItems: [{ title: 'Listing', url: 'https://www.ebay.co.uk/itm/1', image: 'https://i.ebayimg.com/1.jpg', price: '9.99', currency: 'GBP' }],
+    events: [],
+    manga: [],
+    unsubscribeUrl: 'https://api.dokkadoki.co.uk/api/newsletter/unsubscribe?token=safe',
+  });
+
+  const signoff = html.indexOf('Happy New Year');
+  const footer = html.indexOf('You are receiving this because you opted in');
+  assert.notEqual(signoff, -1);
+  assert.notEqual(footer, -1);
+  assert.equal(signoff < footer, true);
+});
+
+test('does not add the New Year sign-off to other editions', () => {
+  const html = generateNewsletterHtml({
+    editionId: '2026-12',
+    siteUrl: 'https://dokkadoki.co.uk/',
+    blogPosts: [],
+    ebayItems: [{ title: 'Listing', url: 'https://www.ebay.co.uk/itm/1', image: 'https://i.ebayimg.com/1.jpg', price: '9.99', currency: 'GBP' }],
+    events: [],
+    manga: [],
+    unsubscribeUrl: 'https://api.dokkadoki.co.uk/api/newsletter/unsubscribe?token=safe',
+  });
+
+  assert.doesNotMatch(html, /Happy New Year/);
+});

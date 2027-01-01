@@ -36,7 +36,7 @@ async function saveDraft({ pool, editionId, subject, content }) {
   if (!validEditionId(editionId)) throw new Error('Invalid newsletter edition id');
   const [existing] = await pool.query('SELECT status FROM newsletter_editions WHERE edition_id = ? LIMIT 1', [editionId]);
   if (existing[0] && existing[0].status !== 'draft') throw new Error('Approved or sent editions cannot be replaced');
-  const previewHtml = generateNewsletterHtml({ ...content, unsubscribeUrl: `${content.publicApiUrl || 'https://api.dokkadoki.co.uk'}/api/newsletter/unsubscribe?token=PREVIEW` });
+  const previewHtml = generateNewsletterHtml({ ...content, editionId, unsubscribeUrl: `${content.publicApiUrl || 'https://api.dokkadoki.co.uk'}/api/newsletter/unsubscribe?token=PREVIEW` });
   await pool.query(`INSERT INTO newsletter_editions (edition_id, subject, content_json, preview_html, status)
     VALUES (?, ?, ?, ?, 'draft')
     ON DUPLICATE KEY UPDATE subject = VALUES(subject), content_json = VALUES(content_json), preview_html = VALUES(preview_html), generated_at = CURRENT_TIMESTAMP`,
@@ -145,7 +145,7 @@ async function sendApprovedEdition({
       const token = makeUnsubscribeToken(email, tokenSecret);
       const unsubscribeUrl = new URL('/api/newsletter/unsubscribe', publicApiUrl);
       unsubscribeUrl.searchParams.set('token', token);
-      const html = generateNewsletterHtml({ ...content, unsubscribeUrl: unsubscribeUrl.href });
+      const html = generateNewsletterHtml({ ...content, editionId, unsubscribeUrl: unsubscribeUrl.href });
       const resendId = await resendEmail({ apiKey: resendApiKey, from, to: email, subject: edition.subject, html, editionId, fetchImpl });
       await pool.query("UPDATE newsletter_send_log SET status = 'sent', resend_id = ?, sent_at = CURRENT_TIMESTAMP WHERE edition_id = ? AND email = ?", [resendId, editionId, email]);
       sent += 1;
